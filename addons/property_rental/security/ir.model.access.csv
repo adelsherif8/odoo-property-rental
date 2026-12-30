@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+building_user,building user,model_property_building,group_property_user,1,0,0,0
+building_manager,building manager,model_property_building,group_property_manager,1,1,1,1
+district_user,district user,model_property_district,group_property_user,1,0,0,0
+district_manager,district manager,model_property_district,group_property_manager,1,1,1,1
+index_user,index user,model_property_rent_index,group_property_user,1,0,0,0
+index_manager,index manager,model_property_rent_index,group_property_manager,1,1,1,1
+unit_user,unit user,model_property_unit,group_property_user,1,0,0,0
+unit_manager,unit manager,model_property_unit,group_property_manager,1,1,1,1
+contract_user,contract user,model_property_contract,group_property_user,1,1,1,0
+contract_manager,contract manager,model_property_contract,group_property_manager,1,1,1,1
+payment_user,payment user,model_property_payment,group_property_user,1,1,1,1
+payment_manager,payment manager,model_property_payment,group_property_manager,1,1,1,1

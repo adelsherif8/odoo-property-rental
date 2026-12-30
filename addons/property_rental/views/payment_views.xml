@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_list" model="ir.ui.view">
+        <field name="name">property.payment.list</field>
+        <field name="model">property.payment</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="is_late" decoration-muted="state == 'paid'">
+                <header><button name="action_pay" type="object" string="Mark paid"/></header>
+                <field name="date_due"/>
+                <field name="contract_id"/>
+                <field name="unit_id"/>
+                <field name="tenant_id"/>
+                <field name="amount" sum="Total"/>
+                <field name="date_paid"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-danger="is_late"/>
+                <field name="is_late" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payment_graph" model="ir.ui.view">
+        <field name="name">property.payment.graph</field>
+        <field name="model">property.payment</field>
+        <field name="arch" type="xml">
+            <graph type="bar" stacked="1">
+                <field name="date_due" interval="month"/>
+                <field name="state"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="payment_pivot" model="ir.ui.view">
+        <field name="name">property.payment.pivot</field>
+        <field name="model">property.payment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="building_id" type="row"/>
+                <field name="date_due" interval="quarter" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="payment_search" model="ir.ui.view">
+        <field name="name">property.payment.search</field>
+        <field name="model">property.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contract_id"/>
+                <field name="tenant_id"/>
+                <field name="building_id"/>
+                <filter name="late" string="Late" domain="[('is_late', '=', True)]"/>
+                <filter name="open" string="To pay" domain="[('state', '=', 'open')]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <group>
+                    <filter name="by_building" string="Building" context="{'group_by': 'building_id'}"/>
+                    <filter name="by_month" string="Due month" context="{'group_by': 'date_due:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">property.payment</field>
+        <field name="view_mode">list,graph,pivot</field>
+    </record>
+</odoo>

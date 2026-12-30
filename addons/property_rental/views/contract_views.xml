@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="contract_form" model="ir.ui.view">
+        <field name="name">property.contract.form</field>
+        <field name="model">property.contract</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Sign" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_renew" type="object" string="Renew" class="btn-primary" invisible="state not in ('running', 'expired')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'confirmed', 'running')" confirm="Cancel this contract? Unpaid payments are removed."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,running,expired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Property">
+                            <field name="building_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="unit_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="tenant_id" readonly="state != 'draft'"/>
+                            <field name="renewed_from_id" invisible="not renewed_from_id"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="months" readonly="state != 'draft'"/>
+                            <field name="date_end"/>
+                            <field name="payments_per_year" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Rent">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="reference_rent"/>
+                            <field name="agreed_rent" readonly="state != 'draft'"/>
+                            <field name="difference" decoration-danger="difference &lt; -10" decoration-success="difference &gt;= 0"/>
+                        </group>
+                        <group string="Renewal limit">
+                            <field name="max_increase"/>
+                            <field name="max_renewal_rent"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment schedule" name="payments">
+                            <field name="payment_ids" readonly="1">
+                                <list decoration-danger="is_late" decoration-muted="state == 'paid'">
+                                    <field name="sequence"/>
+                                    <field name="date_due"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="date_paid"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-danger="is_late"/>
+                                    <field name="is_late" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <button name="action_pay" type="object" string="Mark paid" icon="fa-check" invisible="state == 'paid'"/>
+                                    <button name="action_unpay" type="object" string="Undo" icon="fa-undo" invisible="state != 'paid'"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_total"/>
+                                <field name="amount_paid"/>
+                                <field name="amount_due" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="contract_list" model="ir.ui.view">
+        <field name="name">property.contract.list</field>
+        <field name="model">property.contract</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('expired', 'cancelled')">
+                <field name="name"/>
+                <field name="building_id"/>
+                <field name="unit_id"/>
+                <field name="tenant_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="reference_rent"/>
+                <field name="agreed_rent" sum="Total"/>
+                <field name="difference" decoration-danger="difference &lt; -10"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'" decoration-info="state == 'confirmed'" decoration-warning="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="contract_calendar" model="ir.ui.view">
+        <field name="name">property.contract.calendar</field>
+        <field name="model">property.contract</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_end" color="building_id" mode="year">
+                <field name="unit_id"/>
+                <field name="tenant_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="contract_search" model="ir.ui.view">
+        <field name="name">property.contract.search</field>
+        <field name="model">property.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="tenant_id"/>
+                <field name="unit_id"/>
+                <field name="building_id"/>
+                <filter name="running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="ending" string="Ending in 90 days" domain="[('state', '=', 'running'), ('date_end', '&lt;=', '+90d')]"/>
+                <filter name="below" string="Over 10% below index" domain="[('difference', '&lt;', -10)]"/>
+                <group>
+                    <filter name="by_building" string="Building" context="{'group_by': 'building_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_end" string="End month" context="{'group_by': 'date_end:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">property.contract</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+</odoo>

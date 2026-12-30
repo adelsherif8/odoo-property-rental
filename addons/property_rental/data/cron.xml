@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_contract_states" model="ir.cron">
+        <field name="name">Rental contracts: start, end and remind</field>
+        <field name="model_id" ref="model_property_contract"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_states()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

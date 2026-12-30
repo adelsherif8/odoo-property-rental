@@ -1,0 +1,9 @@
+odoo-src/
+.venv/
+shots/
+*.log
+__pycache__/
+req.txt
+LEARN.md
+shots.py
+nohup.out

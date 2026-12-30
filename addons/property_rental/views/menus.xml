@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Property Rental" groups="group_property_user" sequence="5">
+        <menuitem id="menu_contract" name="Contracts" action="action_contract" sequence="1"/>
+        <menuitem id="menu_unit" name="Units" action="action_unit" sequence="2"/>
+        <menuitem id="menu_building" name="Buildings" action="action_building" sequence="3"/>
+        <menuitem id="menu_payment" name="Payments" action="action_payment" sequence="4"/>
+        <menuitem id="menu_index" name="Rent Index" action="action_index" sequence="5"/>
+    </menuitem>
+</odoo>

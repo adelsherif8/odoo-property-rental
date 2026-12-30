@@ -1,0 +1,23 @@
+{
+    "name": "Property Rental Management",
+    "summary": "Buildings, units, rental contracts, a central rent index and payment schedules",
+    "version": "19.0.1.0.0",
+    "category": "Real Estate",
+    "author": "Adel Atya",
+    "license": "LGPL-3",
+    "depends": ["mail"],
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "data/sequence.xml",
+        "data/cron.xml",
+        "views/contract_views.xml",
+        "views/unit_views.xml",
+        "views/building_views.xml",
+        "views/index_views.xml",
+        "views/payment_views.xml",
+        "views/menus.xml",
+    ],
+    "demo": ["demo/demo.xml"],
+    "application": True,
+}
